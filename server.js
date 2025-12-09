@@ -117,39 +117,15 @@ app.delete('/api/users/:id', async (req, res) => {
 app.post('/api/users/register', async (req, res) => {
     const { firstName, lastName, email, password, phone, city, gender } = req.body;
 
-    // require name, password and at least one contact (email or phone)
-    if (!firstName || !lastName || !password || (!email && !phone)) {
-        return res.status(400).json({ success: false, message: 'Missing required fields (firstName, lastName, password and email or phone)' });
-    }
-
-    // normalize phone if provided
-    let normalizedPhone = null;
-    if (phone) {
-        const digits = String(phone).replace(/\D/g, '');
-        if (digits.length === 9) {
-            normalizedPhone = '+998' + digits;
-        } else if (digits.length === 12 && digits.startsWith('998')) {
-            normalizedPhone = '+' + digits;
-        } else if (digits.length === 13 && digits.startsWith('998')) {
-            // in case leading plus included and counted
-            normalizedPhone = '+' + digits.slice(1);
-        } else {
-            // invalid phone format - still allow if email provided, but do not store canonical phone
-            normalizedPhone = null;
-        }
+    if (!firstName || !lastName || !email || !password) {
+        return res.status(400).json({ success: false, message: 'Missing required fields' });
     }
 
     const users = await readData('users');
+    const existingUser = users.find(u => u.email === email);
 
-    // check duplicates by email or phone
-    if (email) {
-        const existingByEmail = users.find(u => u.email && u.email.toLowerCase() === String(email).toLowerCase());
-        if (existingByEmail) return res.status(409).json({ success: false, message: 'Email already registered' });
-    }
-
-    if (normalizedPhone) {
-        const existingByPhone = users.find(u => u.phone === normalizedPhone);
-        if (existingByPhone) return res.status(409).json({ success: false, message: 'Phone already registered' });
+    if (existingUser) {
+        return res.status(409).json({ success: false, message: 'Email already registered' });
     }
 
     const newUser = {
@@ -157,9 +133,9 @@ app.post('/api/users/register', async (req, res) => {
         firstName,
         lastName,
         fullName: `${firstName} ${lastName}`,
-        email: email || null,
+        email,
         password,
-        phone: normalizedPhone || (phone ? String(phone) : null),
+        phone: phone || null,
         city: city || null,
         gender: gender || null,
         registeredAt: new Date().toISOString(),
@@ -176,8 +152,7 @@ app.post('/api/users/register', async (req, res) => {
             id: newUser.id,
             firstName: newUser.firstName,
             lastName: newUser.lastName,
-            email: newUser.email,
-            phone: newUser.phone
+            email: newUser.email
         }
     });
 });
