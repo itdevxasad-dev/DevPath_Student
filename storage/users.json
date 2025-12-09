@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1,
+    "firstName": "asad",
+    "lastName": "toirov",
+    "fullName": "asad toirov",
+    "email": "adasd@gmail.com",
+    "password": "asad01",
+    "phone": "938573311",
+    "city": "asdasd",
+    "gender": null,
+    "registeredAt": "2025-12-08T12:52:53.023Z",
+    "createdAt": "2025-12-08T12:52:53.023Z"
+  },
+  {
+    "id": 2,
+    "firstName": "asad",
+    "lastName": "asdads",
+    "fullName": "asad asdads",
+    "email": "adasdas@gmail.com",
+    "password": "ssssss",
+    "phone": "946472911",
+    "city": "adsasd",
+    "gender": "Ayol",
+    "registeredAt": "2025-12-08T12:56:00.521Z",
+    "createdAt": "2025-12-08T12:56:00.521Z"
+  }
+]

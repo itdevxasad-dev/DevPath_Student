@@ -1,0 +1,36 @@
+// src/context/ThemeContext.jsx
+import React, { createContext, useContext, useState, useEffect } from "react";
+
+const ThemeContext = createContext();
+
+export const useTheme = () => {
+    const context = useContext(ThemeContext);
+    if (!context) throw new Error("useTheme must be used within ThemeProvider");
+    return context;
+};
+
+export const ThemeProvider = ({ children }) => {
+    const [isDark, setIsDark] = useState(() => {
+        const saved = localStorage.getItem("darkMode");
+        return saved === "true";
+    });
+
+    useEffect(() => {
+        if (isDark) {
+            document.documentElement.classList.add("dark");
+            document.body.style.backgroundColor = "#111827";
+        } else {
+            document.documentElement.classList.remove("dark");
+            document.body.style.backgroundColor = "#ffffff";
+        }
+        localStorage.setItem("darkMode", isDark);
+    }, [isDark]);
+
+    const toggleTheme = () => setIsDark(prev => !prev);
+
+    return (
+        <ThemeContext.Provider value={{ isDark, toggleTheme }}>
+            {children}
+        </ThemeContext.Provider>
+    );
+};

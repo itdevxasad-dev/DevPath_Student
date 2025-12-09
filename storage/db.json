@@ -1,0 +1,80 @@
+{
+  "users": [
+    {
+      "id": 15,
+      "firstName": "Mirfazil",
+      "lastName": "Mirsharipov",
+      "fullName": "Mirfazil Mirsharipov",
+      "email": "asdads@gmail.com",
+      "password": "123456",
+      "phone": "+998971019806",
+      "city": "toshkent",
+      "gender": "Erkak",
+      "registeredAt": "2025-12-09T06:01:02.237Z",
+      "createdAt": "2025-12-09T06:01:02.237Z"
+    }
+  ],
+  "courses": [
+    {
+      "id": 1,
+      "title": "React.js Asoslari",
+      "description": "React.js framework'i haqida to'liq o'rganish kursi",
+      "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "videoId": "dQw4w9WgXcQ",
+      "price": 49999,
+      "createdAt": "2025-12-09T04:14:30.279Z",
+      "updatedAt": "2025-12-09T04:14:30.279Z"
+    },
+    {
+      "id": 2,
+      "title": "React.js Asoslari",
+      "description": "React.js framework haqida kurs",
+      "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "videoId": "dQw4w9WgXcQ",
+      "price": 49999,
+      "createdAt": "2025-12-09T04:14:34.891Z",
+      "updatedAt": "2025-12-09T04:14:34.891Z"
+    },
+    {
+      "id": 3,
+      "title": "TypeScript Asoslari",
+      "description": "TypeScript dasturlash tilini noldan boshlab o'rganish",
+      "youtubeUrl": "https://www.youtube.com/watch?v=W6NZfCO5SIw",
+      "videoId": "W6NZfCO5SIw",
+      "price": 39999,
+      "createdAt": "2025-12-09T04:17:04.848Z",
+      "updatedAt": "2025-12-09T04:17:04.848Z"
+    },
+    {
+      "id": 4,
+      "title": "Node.js va Express.js",
+      "description": "Backend ishlab chiqish uchun Node.js va Express.js framework",
+      "youtubeUrl": "https://youtu.be/a8PnLp6YnCI",
+      "videoId": "a8PnLp6YnCI",
+      "price": 59999,
+      "createdAt": "2025-12-09T04:17:04.851Z",
+      "updatedAt": "2025-12-09T04:17:04.851Z"
+    },
+    {
+      "id": 5,
+      "title": "TypeScript Asoslari",
+      "description": "TypeScript dasturlash tilini noldan boshlab o'rganish",
+      "youtubeUrl": "https://www.youtube.com/watch?v=W6NZfCO5SIw",
+      "videoId": "W6NZfCO5SIw",
+      "price": 39999,
+      "createdAt": "2025-12-09T04:17:25.511Z",
+      "updatedAt": "2025-12-09T04:17:25.511Z"
+    },
+    {
+      "id": 6,
+      "title": "Node.js va Express.js",
+      "description": "Backend ishlab chiqish uchun Node.js va Express.js framework",
+      "youtubeUrl": "https://youtu.be/a8PnLp6YnCI",
+      "videoId": "a8PnLp6YnCI",
+      "price": 59999,
+      "createdAt": "2025-12-09T04:17:33.578Z",
+      "updatedAt": "2025-12-09T04:17:33.578Z"
+    }
+  ],
+  "enrollments": []
+}
