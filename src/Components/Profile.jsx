@@ -183,7 +183,13 @@ export default function Profile() {
                   className="w-7 h-5 rounded-sm shadow-sm"
                 />
                 <span className="text-gray-900 dark:text-white font-medium text-sm md:text-base">
-                  +998 ({user.phone?.slice(4, 6) || "00"}) {user.phone?.slice(6, 9) || "000"} {user.phone?.slice(9, 11) || "00"} {user.phone?.slice(11) || "00"}
+                  {user.phone ? (
+                    <>
+                      +998 ({user.phone.slice(4, 6)}) {user.phone.slice(6, 9)} {user.phone.slice(9, 11)} {user.phone.slice(11)}
+                    </>
+                  ) : (
+                    <span className="text-gray-500">Telefon raqam qo'shilmagan</span>
+                  )}
                 </span>
               </div>
             </div>
